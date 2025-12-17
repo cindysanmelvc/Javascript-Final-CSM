@@ -1,0 +1,89 @@
+
+<html>
+    <head>
+        <title>FINAL</title> 
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="script.js"></script>
+
+    </head>
+
+<body>
+        
+<!-- Main Menu Code - Ryan S -->
+  <div id="mainmenu" class="mm">
+  <img id="menu-image" class="menu-img" src="Frame 1.png" alt="Menu Image">
+  <button id="myButton">Play</button>
+  </div> 
+
+
+<!-- Dispatch Scene (the template for all interactions: characters, items, etc.) - Cindy SM -->
+<div id="dispatch-scene"> 
+  <!-- Transparent hitbox on the right-center -->
+  <div id="hitbox-right-center"></div>
+
+<div class="game-container">
+    <!-- Clickable Image container -->
+    <div class="image-container">
+      <img id="clickable-image" src="https://codehs.com/uploads/cbcff9258fb3ef291bc012f9eee9f844" alt="cop" width="200" height="500">
+      <span id="hover-text" class="hover-text">Interact</span>
+    </div> <!-- end img-cont -->
+
+    <!-- Dialogue Box -->
+    <div id="dialogue-box" class="dialogue-box">
+      <div class="dialogue-header">
+        <span>Dispatch Officer</span>
+        <button id="close-dialogue">X</button>
+      </div>
+      
+      <div id="dialogue-content" class="dialogue-content">
+        <p>Hey there!… </p>
+        <button class="option-btn" onclick="handleOption('The professors in there were all hanging out in the manor after the game against Albright. The lights flickered, and then they found President Maclaren dead next to a knife! I would be careful if I were you.')"> What happened here?</button>
+        <button class="option-btn" onclick="handleOption('Copy that. You are in charge.')"> I am going to figure out what happened, stay put.</button>
+      </div>
+
+  </div> <!-- end dialog box -->
+
+    <!-- New Text Block -->
+    <!-- <div class="text-block">
+    <h3 class="h3t">Case Notes</h3>
+    <p class="pt">These notes summarize the key points of the ongoing investigation. Keep track of clues, witness statements, and any suspicious activity you encounter.</p>
+    </div>  -->
+  <!-- end text block -->
+
+  </div> <!-- end game-cont -->
+
+
+  </div> <!-- end dispatch -->
+
+
+    <!-- Main hub > ADD THE CODE AND KEEP GOING! -->
+    <!-- WHAT CINDY ADDED BELOW -->
+      
+    <div id="main-hub" class="main-hub">
+
+
+        
+        <!-- Centered wrapper containing all elements -->
+        <div class="center-wrapper-mh">
+        <!-- Hitbox to SecondScene.html -->
+        <div class="hitbox-mh" id="hitbox-mh-lr" style="top: 30%; left: 34%;"></div>
+        
+        <!-- Hitbox to ThirdScene.html -->
+        <div class="hitbox-mh" id="hitbox-mh-g" style="top: 30%; left: 52%;"></div>
+        
+        <!-- Hitbox 3 to FourthScene.html -->
+        <div class="hitbox-mh" id="hitbox-mh-k" style="top: 30%; left: 68%;"></div>
+        
+    </div> <!-- end main wrapper -->
+    </div> <!-- end main hub -->
+
+
+  <!-- More code below ////////////// --> 
+ 
+</body>
+</html>
+            
+        
+
+       

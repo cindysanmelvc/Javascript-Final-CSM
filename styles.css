@@ -1,0 +1,316 @@
+
+/* //show-hides */
+  html {
+    scroll-behavior: smooth;
+  }
+
+/* A descriton of the game goals and mission
+.text-block {
+  align-content: center;
+  text-align: left;
+  background-color: #f4f4f4; /* light background for visibility */
+  /* padding: 15px;
+  border-radius: 5px;
+  width: 300px;  */
+  /* adjust as needed */
+
+
+/* .text-block h3t{
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.text-block pt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}  */
+
+
+  .mm{
+    width:100%;
+    height:100%;
+    --image-top: 35%;
+    --button-top: 65%;    
+    background-image: url(https://codehs.com/uploads/50494867762ff759f657761243d600b6);
+    /* background-image: url(MansionMenu.png);*/
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+
+  #dispatch-scene{
+    display:none; 
+    /* Tunable vars to align hitbox to door */
+    --hitbox-top: 50%;
+    --hitbox-left: 45%;
+    background-color: darkgrey;
+    width:100%;
+    background-image: url(https://codehs.com/uploads/50494867762ff759f657761243d600b6);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: 1470px;
+    /* Make this a positioning context for absolute children */
+    position: relative;
+  }
+
+
+  #main-hub{display:none;}
+  #living-room{display:none;}
+  #garage{display:none;}
+  #kitchen{display:none;}
+
+  body {
+  /*background-image: url(MansionMenu.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;*/
+  margin: 0; 
+  padding: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items:center;
+  height: 100vh;
+  }
+  .menu-img {
+    position: absolute;
+    top: var(--image-top);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    max-height: 400px;
+    object-fit: contain;
+  }
+
+  #myButton{
+    height: 4rem;
+    width: 18rem;
+    background: #660000;
+    border: none;
+    outline: none;
+    border-radius: 5rem;
+    color: rgb(255, 207, 86);
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 5px 5px #000;
+    position: absolute;
+    top: var(--button-top);
+    left:50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    transition: .1s;
+  }
+
+  #myButton:active{
+    box-shadow: 0 2px 5px #868686;
+  }
+
+  #myButton span{
+    height:1px; width: 1px;
+    display: block;
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation:ripple .3s;
+  }
+
+  @keyframes ripple {
+    to{
+      opacity: 0;
+      tranform:scale(200);
+    }
+  }
+/* end of buttons for main menu */
+
+/* Hitbox Styling - for the dispatch scene */ 
+  #hitbox-right-center {
+      /* Anchor to dispatch scene so it doesn't drift */
+      position: absolute;
+      top: var(--hitbox-top);
+      left: var(--hitbox-left);
+      width: 150px;
+      height: 250px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      background-color: rgba(1, 0, 0, 0.0); /* Semi-transparent for debugging, 0.30) */
+      z-index: 1;
+      
+  }
+
+    /* Game Container and Interactive Elements */
+    .game-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .image-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    #clickable-image {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      margin-bottom: 5px;
+      margin-top: 300px;
+      margin-left: 500px;
+    }
+
+    #clickable-image:hover {
+      transform: scale(1.1);
+    }
+
+    .hover-text {
+      display: none;
+      position: absolute;
+      top: 60%;
+      left: 85%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.20);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+      font-size: 14px;
+      z-index: 5;
+    }
+
+    .image-container:hover .hover-text {
+      display: block;
+    }
+
+    /* Dialogue Box */
+    .dialogue-box {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 60%;
+      transform: translateX(-50%);
+      width: 400px;
+      padding: 20px;
+      background-color: white;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .dialogue-header button {
+      background-color: transparent;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .dialogue-content {
+      margin-top: 15px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #660000;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .option-btn:hover {
+      background-color: #800000;
+    } 
+
+
+    /*Container for hitbox that leads into main-hub */
+    .center-wrapper{
+    display: none;
+    Background-color: darkgrey;
+    width: 100%;
+    background-image: url('https://codehs.com/uploads/1cba57cc9ebfbefdd9949edd7e2013ab');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: 1470px;
+    justify-content: center;
+    align-items: center;
+
+    }
+    /* end of this container section */
+    /* end of first scene - dispatch */ 
+
+
+    /* CINDY STARTED WORKING HERE */
+    /* start main hub code
+    /* main hub wrapper */ 
+    /* start main hub css (body) */
+    
+    #main-hub{
+    background-color: darkgrey;
+    width:100%;
+    height: 100%; /* Set it to cover the full viewport height */
+    background-position: center;
+    background-attachment: fixed;
+    background-size: 1470px;
+    background-image: url('https://codehs.com/uploads/b908076f7fd69cafedeac5d3c159ca4a');
+    background-repeat: no-repeat;
+    }
+
+    .main-hub {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+
+  .center-wrapper-mh {
+    display: flex; /* Changed from 'none' to 'flex' to make it visible */
+    background-color: darkgrey; 
+    width: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: 1470px;
+    justify-content: center;
+    align-items: center;
+    /* Tunable spacing for hitboxes */
+    --hitbox-padding: 15px;
+  }
+
+  .hitbox-mh {
+    width: 100px;
+    height: 200px;
+    background-color: rgba(0, 0, 0, 0.01);
+    cursor: pointer;
+    position: absolute;
+    padding: var(--hitbox-padding);
+    box-sizing: border-box; /* Include padding in width/height */
+  }
+
+  /* end main hub css
+/* the code above is the one that's working */
+
+
+
+
+

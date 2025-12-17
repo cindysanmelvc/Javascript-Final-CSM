@@ -1,0 +1,308 @@
+<!-- DR.R Scene -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen</title>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+    }
+
+    .arrow {
+      position: fixed;
+      top: 50%;
+      width: 50px;
+      height: 50px;
+      background-color: lightgray;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    #arrow-left {
+      left: 0;
+      clip-path: polygon(0% 50%, 100% 100%, 100% 0%);
+    }
+
+    #arrow-right {
+      right: 0;
+      clip-path: polygon(100% 50%, 0% 100%, 0% 0%);
+    }
+
+    .hub-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background-color: #d3d3d3;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .character {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(620px, 20vw, 300px);
+      height: auto;
+      cursor: pointer;
+    }
+
+    .dialogue-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #660000;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .option-btn:hover {
+      background-color: #990000;
+    }
+    .hidden {
+      display: none;
+    }
+
+/* Popup overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup box */
+.popup-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* Buttons */
+.choice-btn, .close-btn {
+  display: block;
+  margin: 0.5rem auto;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice-btn {
+  background-color: #990000;
+  color: white;
+}
+.choice-btn:hover {
+  background-color: #ac1212;
+}
+
+.close-btn {
+  background-color: #ccc;
+}
+.close-btn:hover {
+  background-color: #999;
+}
+
+/* Journal icon styling */
+.hub-button svg {
+  width: 32px;
+  height: 32px;
+  fill: #333; /* Icon color */
+}
+.hub-button:hover svg {
+  fill: #ac1212; /* Hover color */
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Cindy's Changes -->
+<img id="dr-r" src="Smiling_Ritchie.png" class="character">
+
+<div id="background"></div>
+<div class="arrow" id="arrow-left"></div>
+<div class="arrow" id="arrow-right"></div>
+
+
+<!-- Added The menu button, Cindy -->
+ <!-- Trigger button for popup (journal icon) -->
+<button id="open-popup" class="hub-button btn">
+  <!-- Journal SVG Icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M3 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm0 1h10v10H3V3zm2 2h6v1H5V5zm0 2h6v1H5V7zm0 2h6v1H5V9z"/>
+  </svg>
+</button>
+
+<!-- Popup overlay -->
+<div id="popup" class="popup-overlay" style="display: none;">
+  <div class="popup-content">
+    <h2>Choose an Action</h2>
+    
+    <!-- Choice buttons -->
+    <button class="choice-btn" onclick="location.href='ending1.html'">Blame Dr. R</button>
+    <button class="choice-btn" onclick="location.href='ending2.html'">Blame Dr. K</button>
+    <button class="choice-btn" onclick="location.href='ending3.html'">Blame Dr. Shap</button>
+    <button class="choice-btn" onclick="location.href='final-working.html'">Return to Main Screen</button>
+
+    <!-- Close button -->
+    <button id="close-popup" class="close-btn">Cancel</button>
+  </div>
+</div>
+
+
+<!-- Dialogue Box -->
+<div id="dialogue-box" class="dialogue-box hidden">
+  <div class="dialogue-header">
+    <span id="character-name"></span>
+    <button id="close-dialogue">X</button>
+  </div>
+
+  <div id="dialogue-content">
+    <p id="dialogue-text"></p>
+    <div id="dialogue-options"></div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+  // Cindy's Changes
+  const drRDialogue = {
+    characterName: "Dr. R",
+    characterImage: "Smiling_Ritchie.png",
+    openingText: "Hey, how are you doing? Things seem pretty complicated here.",
+
+    options: [
+      {
+        label: "Question",
+        response: "I was in the kitchen grabbing myself a slice of raspberry pie when the lights began to flicker. We scattered around the house and we found Maclaren dead!"
+      },
+      {
+        label: "Ask about the stains on your shirt",
+        response: "Oh. That’s just raspberry jam. I got some on my shirt when I got startled by the lights…"
+      }
+    ]
+  };
+
+  function loadDialogue(data) {
+    document.getElementById("character-name").textContent = data.characterName;
+    document.getElementById("dialogue-text").textContent = data.openingText;
+
+    const optionsContainer = document.getElementById("dialogue-options");
+    optionsContainer.innerHTML = "";
+
+    data.options.forEach(option => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = option.label;
+      btn.onclick = () => {
+        document.getElementById("dialogue-text").textContent = option.response;
+        optionsContainer.innerHTML = "";
+      };
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  document.getElementById("dr-r").onclick = () => {
+    document.getElementById("dialogue-box").classList.remove("hidden");
+    loadDialogue(drRDialogue);
+  };
+
+  document.getElementById("close-dialogue").onclick = () => {
+    document.getElementById("dialogue-box").classList.add("hidden");
+  };
+
+  // Menu Pop up
+  const openPopupBtn = document.getElementById('open-popup');
+  const popup = document.getElementById('popup');
+  const closePopupBtn = document.getElementById('close-popup');
+
+  // Open popup
+  openPopupBtn.addEventListener('click', () => {
+    popup.style.display = 'flex';
+  });
+
+  // Close popup
+  closePopupBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+
+
+  $(function() {
+    $('#background').css(
+      'background-image',
+      'url("https://codehs.com/uploads/13b964bb67de08a5a64f827d5991c460")'
+    );
+
+    $('#arrow-right').click(() => window.location.href = 'second_scene.html');
+    $('#arrow-left').click(() => window.location.href = 'fourth_scene.html');
+  });
+</script>
+
+</body>
+</html>
